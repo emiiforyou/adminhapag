@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hapag & Heart | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="login-container" id="loginPage">
+    <div class="login-box">
+        <div class="brand-icon">♡</div>
+        <h1>Hapag & Heart</h1>
+        <p class="login-subtitle">Catering Management Portal</p>
+
+        <form id="loginForm">
+            <label for="username">Username</label>
+            <input type="text" id="username"
+                   placeholder="Enter your username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit" class="login-button">
+                Sign In to Dashboard →
+            </button>
+
+            <p id="loginMessage"></p>
+        </form>
+
+        <div class="login-footer">
+            © 2026 Hapag & Heart
+        </div>
+    </div>
+</div>
+
+<div class="admin-layout" id="adminPanel" hidden>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">♡</div>
+            <div>
+                <h2>Hapag & Heart</h2>
+                <span>ADMINISTRATION</span>
+            </div>
+        </div>
+
+        <div class="nav-label">MENU</div>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-link active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="#bookings" class="nav-link">
+                <span>▤</span> Manage Bookings
+            </a>
+
+            <a href="#packages" class="nav-link">
+                <span>♡</span> Catering Packages
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Manager</small>
+                </div>
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                ↪ &nbsp; Sign Out
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="welcome-text">WELCOME BACK, ADMIN!</p>
+                <h1>Dashboard Overview</h1>
+                <p class="topbar-description">
+                    Here's what's happening with your catering business.
+                </p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="status-indicator">
+                    <span></span> System Online
+                </div>
+
+                <div class="topbar-avatar">A</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Business Overview</h2>
+                    <p>Monitor your catering reservations at a glance.</p>
+                </div>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon brown">▤</div>
+                        <span class="stat-caption">ALL RECORDS</span>
+                    </div>
+                    <p>Total Bookings</p>
+                    <h2 id="totalBookings">0</h2>
+                    <small>All customer reservations</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon orange">◷</div>
+                        <span class="stat-caption">NEEDS ATTENTION</span>
+                    </div>
+                    <p>Pending Bookings</p>
+                    <h2 id="pendingBookings">0</h2>
+                    <small>Waiting for confirmation</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">✓</div>
+                        <span class="stat-caption">APPROVED</span>
+                    </div>
+                    <p>Confirmed Bookings</p>
+                    <h2 id="confirmedBookings">0</h2>
+                    <small>Successfully confirmed</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon red">×</div>
+                        <span class="stat-caption">NOT APPROVED</span>
+                    </div>
+                    <p>Cancelled Bookings</p>
+                    <h2 id="cancelledBookings">0</h2>
+                    <small>Cancelled reservations</small>
+                </div>
+
+            </div>
+
+            <div class="welcome-banner">
+                <div>
+                    <span>HAPAG & HEART CATERING</span>
+                    <h2>Every celebration deserves a beautiful feast.</h2>
+                    <p>
+                        Manage your reservations and make every
+                        customer's special occasion memorable.
+                    </p>
+                    <a href="#bookings">Manage Reservations →</a>
+                </div>
+                <div class="banner-decoration">♡</div>
+            </div>
+
+        </section>
+
+        <!-- BOOKINGS -->
+        <section id="bookings" class="content-section">
+
+            <div class="section-heading booking-heading">
+                <div>
+                    <span class="eyebrow">RESERVATION MANAGEMENT</span>
+                    <h2>Customer Bookings</h2>
+                    <p>View and manage all submitted catering requests.</p>
+                </div>
+
+                <button id="refreshBtn" class="refresh-btn">
+                    ↻ &nbsp; Refresh Bookings
+                </button>
+            </div>
+
+            <div class="booking-panel">
+
+                <div class="booking-toolbar">
+                    <div>
+                        <h3>All Reservations</h3>
+                        <p>Customer booking records</p>
+                    </div>
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="text" id="searchBooking"
+                               placeholder="Search name, event, reference...">
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>CUSTOMER</th>
+                                <th>EVENT TYPE</th>
+                                <th>EVENT DATE</th>
+                                <th>GUESTS</th>
+                                <th>PACKAGE</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="bookingTable"></tbody>
+                    </table>
+                </div>
+
+                <div id="emptyMessage" class="empty-message">
+                    <div>♡</div>
+                    <h3>No bookings found</h3>
+                    <p>Customer reservations will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PACKAGES -->
+        <section id="packages" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">OUR CATERING SERVICES</span>
+                    <h2>Catering Packages</h2>
+                    <p>Available packages offered by Hapag & Heart.</p>
+                </div>
+            </div>
+
+            <div class="package-list">
+
+                <div class="package-item">
+                    <div class="package-number">01</div>
+                    <span class="package-tag">STARTER</span>
+                    <h3>Simple Salu-Salo</h3>
+                    <p class="package-description">
+                        A simple and delightful feast for intimate gatherings.
+                    </p>
+                    <h2>₱2,499</h2>
+                    <div class="package-divider"></div>
+                    <p>♡ 3 food selections</p>
+                    <p>♡ Good for 10–15 guests</p>
+                    <p>♡ Perfect for small gatherings</p>
+                </div>
+
+                <div class="package-item featured">
+                    <div class="package-number">02</div>
+                    <span class="package-tag popular">MOST POPULAR</span>
+                    <h3>Happy Hapag</h3>
+                    <p class="package-description">
+                        More delicious choices for a happier celebration.
+                    </p>
+                    <h2>₱4,999</h2>
+                    <div class="package-divider"></div>
+                    <p>♡ 5 food selections</p>
+                    <p>♡ Good for 20–30 guests</p>
+                    <p>♡ Perfect for family occasions</p>
+                </div>
+
+                <div class="package-item">
+                    <div class="package-number">03</div>
+                    <span class="package-tag">PREMIUM</span>
+                    <h3>Grand Celebration</h3>
+                    <p class="package-description">
+                        A grand dining experience for special occasions.
+                    </p>
+                    <h2>₱7,999</h2>
+                    <div class="package-divider"></div>
+                    <p>♡ 7 food selections</p>
+                    <p>♡ Good for 35–50 guests</p>
+                    <p>♡ Perfect for special events</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <strong>♡ Hapag & Heart</strong>
+            <p>© 2026 Hapag & Heart. Made with love, served with heart.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- BOOKING DETAILS MODAL -->
+<div class="modal-overlay" id="detailsModal" hidden>
+    <div class="details-modal">
+
+        <button class="modal-close" id="closeModal">×</button>
+
+        <span class="eyebrow">RESERVATION INFORMATION</span>
+        <h2>Booking Details</h2>
+        <p class="modal-description">
+            Complete information submitted by the customer.
+        </p>
+
+        <div id="bookingDetails" class="details-grid"></div>
+
+        <button class="modal-done" id="doneModal">Close Details</button>
+
+    </div>
+</div>
+
+</body>
+</html>
